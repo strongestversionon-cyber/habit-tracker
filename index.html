@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Habits">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbf7f0;--card:#fff;--ink:#2b2a33;--mut:#8a8794;--line:#ece6da;--w0:#8fd3d8;--w1:#b9a9e6;--w2:#f6b98a;--w3:#f4a7b9;--w4:#a8dba8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17161c;--card:#222029;--ink:#f1eef6;--mut:#9b97a8;--line:#363340}}
@@ -96,6 +96,102 @@ textarea{width:100%;min-height:90px;border:1px solid var(--line);background:var(
 .tabs div{display:flex;width:100%;max-width:560px;gap:4px}
 .tabs button{flex:1;padding:10px 0;border-radius:12px;font-size:13px;color:var(--mut)}
 .tabs button.on{background:var(--w0);color:#16343a;font-weight:700}
+
+/* ===== v2 visual upgrade ===== */
+:root{--g1:#8fd3d855;--g2:#f4a7b944;--sh:#5b4a8a14;--fd:Fredoka,Quicksand,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14121b;--card:#1f1c29;--line:#322e3f;--g1:#8fd3d822;--g2:#b9a9e62a;--sh:#00000040}}
+:root[data-theme="dark"]{--bg:#14121b;--card:#1f1c29;--line:#322e3f;--g1:#8fd3d822;--g2:#b9a9e62a;--sh:#00000040}
+html{background:radial-gradient(520px 320px at 0% 0%,var(--g1),transparent 70%),radial-gradient(520px 320px at 100% 25%,var(--g2),transparent 70%),var(--bg);background-attachment:fixed;min-height:100%}
+body{background:transparent;padding-bottom:112px}
+.top{padding:22px 20px 8px}
+.top h1{font-family:var(--fd);font-size:30px;letter-spacing:-.3px;font-weight:600}
+.gr{color:var(--mut);font-size:14px;margin-bottom:2px}
+.card{border-radius:22px;box-shadow:0 6px 20px var(--sh)}
+.big{font-family:var(--fd)}
+.chip{border-radius:18px;box-shadow:0 3px 10px var(--sh);transition:transform .12s}
+.chip.on{background:linear-gradient(160deg,var(--w0),var(--w1));border-color:transparent;box-shadow:0 8px 18px #8fd3d870}
+.hero{background:linear-gradient(135deg,var(--w0),var(--w1) 60%,var(--w3));border:0;color:#2b2a33;box-shadow:0 12px 28px #b9a9e66a;padding:18px}
+.hero h2{font-family:var(--fd);font-size:20px;font-weight:600}
+.hero p{color:#2b2a33cc;font-size:14px}
+.ring{background:conic-gradient(#fff var(--p),#ffffff55 0);width:104px;height:104px}
+.ring div{width:78px;height:78px;font-family:var(--fd);font-size:22px;color:var(--ink)}
+.card:has(>.row){background:none;border:0;padding:0;box-shadow:none}
+.row{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px 12px 18px;margin-bottom:9px;box-shadow:0 4px 14px var(--sh);position:relative;overflow:hidden;transition:transform .12s}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,var(--w0))}
+.row.warn{box-shadow:0 4px 14px var(--sh)}
+.row.warn::before{background:#e8a33d}
+.cb{border-color:var(--c,var(--w1));border-radius:50%;width:28px;height:28px}
+.row.on .cb{background:var(--c,var(--w0));border-color:var(--c,var(--w0))}
+.row.on{opacity:.85}
+.st{background:var(--bg);padding:3px 9px;border-radius:20px;font-size:11px;white-space:nowrap}
+.btn{background:linear-gradient(135deg,var(--w0),var(--w1));box-shadow:0 6px 14px #8fd3d855;border-radius:14px}
+.pb{height:12px;border-radius:6px}.pb u{border-radius:6px}
+.gw{border-radius:20px;box-shadow:0 6px 20px var(--sh)}
+button:active{transform:scale(.97)}
+.tabs{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;border:1px solid var(--line);border-radius:26px;background:var(--card);background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px #0000001f}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 7px;border-radius:20px;font-size:11px}
+.tabs button.on{background:linear-gradient(135deg,var(--w0),var(--w1));box-shadow:0 6px 14px #8fd3d855}
+.cf{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.cf i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(var(--r))}}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 6px;text-align:center;box-shadow:0 6px 20px var(--sh)}
+.tile b{display:block;font-family:var(--fd);font-size:25px;font-weight:600;margin-bottom:2px}
+.tile span{font-size:11px;color:var(--mut)}
+.tile.g{background:linear-gradient(135deg,var(--w0),var(--w1));border:0;color:#2b2a33}
+.tile.g span{color:#2b2a33b0}
+.sub{color:var(--mut);font-size:12px;text-align:center;margin:0 0 14px}
+.wk{display:flex;gap:10px;height:140px}
+.wc{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%}
+.wb{flex:1;width:100%;max-width:48px;background:var(--line);border-radius:12px;display:flex;align-items:flex-end;overflow:hidden}
+.wb u{display:block;width:100%;border-radius:12px;text-decoration:none}
+.wp{font-size:12px;font-weight:700}.wl{font-size:11px;color:var(--mut)}
+.hr{padding:10px 0;border-bottom:1px solid var(--line)}
+.hr:last-child{border-bottom:0}
+.ht{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:7px}
+.hm{display:flex;gap:14px;font-size:11px;color:var(--mut);margin-top:6px}
+details.card summary{cursor:pointer;font-size:15px;font-weight:700;list-style:none}
+details.card summary::after{content:"\25BE";float:right;color:var(--mut)}
+details.card[open] summary{margin-bottom:6px}
+.stats{--ac:#3a9ba3}
+.stats .card{border-radius:14px;box-shadow:none;padding:16px;margin-bottom:12px}
+.stats h3{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);font-weight:700;margin:0}
+.sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.pill{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid currentColor}
+.pill.up{color:#2f8f68}.pill.dn{color:#c0566b}.pill.fl{color:var(--mut)}
+.stats .kpi{display:grid;grid-template-columns:repeat(3,1fr);padding:16px 0}
+.kpi>div{padding:0 14px;border-left:1px solid var(--line);min-width:0}
+.kpi>div:first-child{border-left:0}
+.kl{display:block;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);font-weight:700;margin-bottom:6px;white-space:nowrap}
+.kpi b{display:block;font-size:26px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi b small{font-size:13px;color:var(--mut);font-weight:600}
+.ks{display:block;font-size:11px;color:var(--mut);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.axis{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut);margin-top:4px}
+.note{font-size:12px;color:var(--mut);margin:10px 0 0;line-height:1.5}
+.wr{display:grid;grid-template-columns:58px 1fr 38px 52px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}
+.wr:last-child{border-bottom:0;padding-bottom:0}
+.wr u,.rt u{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.wr u i,.rt u i{display:block;height:100%;border-radius:3px;background:var(--ac)}
+.wr b{text-align:right}
+.wr em{font-style:normal;color:var(--mut);font-size:11px;text-align:right}
+.th,.tr{display:grid;grid-template-columns:20px 1fr 92px 54px;gap:10px;align-items:center}
+.th{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);font-weight:700;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.th span:nth-child(n+3){text-align:right}
+.tr{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}
+.tr:last-child{border-bottom:0;padding-bottom:0}
+.rk{color:var(--mut);font-size:12px}
+.nm2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rt{display:flex;align-items:center;gap:8px}
+.rt b{width:32px;text-align:right;font-size:13px}
+.rt u{flex:1}
+.sk{color:var(--mut);font-size:12px;text-align:right}
+.gw{position:relative;z-index:0}
+.hn{z-index:1}
+.tabs{z-index:30;background:var(--card);background:color-mix(in srgb,var(--card) 95%,transparent)}
+.ov{z-index:40}
+.cf{z-index:50}
+body{padding-bottom:124px}
 </style>
 </head>
 <body>
@@ -126,7 +222,7 @@ const N=()=>S.habits.length;
 function ic(h,sm){return h.p?`<img class="ph${sm?' sm':''}" src="${h.p}" alt="">`:esc(h.e)}
 function applyTheme(){const t=S.theme||'auto';if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=t}
 function wkCount(id,k){const s=pd(k),off=(s.getDay()+6)%7,st=new Date(s);st.setDate(s.getDate()-off);let c=0;for(let i=0;i<7;i++){const d=new Date(st);d.setDate(st.getDate()+i);if(has(kd(d),id))c++}return c}
-function tog(k,id){const a=S.log[k]||(S.log[k]=[]);const i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);save();render()}
+function tog(k,id){const a=S.log[k]||(S.log[k]=[]);const i=a.indexOf(id);i<0?a.push(id):a.splice(i,1);save();render();if(i<0&&N()&&cnt(k)===N())confetti()}
 function streaks(id){
   const ks=Object.keys(S.log).filter(k=>has(k,id)).sort();
   if(!ks.length)return[0,0];
@@ -152,6 +248,10 @@ function bannerHtml(){if(V.sel!==TK)return '';
   if(hard.length)o+=`<div class="banner hard"><b>Do these today. No third miss.</b><br>${hard.map(h=>esc(h.e)+' '+esc(h.n)+' ('+missRun(h.id)+' days missed)').join('<br>')}</div>`;
   if(soft.length)o+=`<div class="banner"><b>Missed yesterday. Never miss twice.</b><br>${soft.map(h=>esc(h.e)+' '+esc(h.n)).join('<br>')}</div>`;
   return o}
+function confetti(){const w=document.createElement('div');w.className='cf';const cs=['#8fd3d8','#b9a9e6','#f6b98a','#f4a7b9','#a8dba8'];
+  for(let i=0;i<40;i++){const s=document.createElement('i');s.style.cssText=`left:${Math.random()*100}%;background:${cs[i%5]};animation-delay:${(Math.random()*.4).toFixed(2)}s;--x:${(Math.random()*160-80)|0}px;--r:${(Math.random()*720)|0}deg`;w.appendChild(s)}
+  document.body.appendChild(w);setTimeout(()=>w.remove(),2300)}
+function greet(){const x=new Date().getHours();return x<12?'Good morning ☀️':x<17?'Good afternoon 🌤️':'Good evening 🌙'}
 function todayView(){
   const s=pd(V.sel),off=(s.getDay()+6)%7,st=new Date(s);st.setDate(s.getDate()-off);
   let strip='';
@@ -160,9 +260,9 @@ function todayView(){
   const done=cnt(V.sel),p=N()?done/N()*100:0;
   const msg=done===N()&&N()?'All done. Great day!':done?`${N()-done} left to go`:'Tap a habit to check it off';
   const title=V.sel===TK?'Today':s.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'short'});
-  const rows=S.habits.map(h=>{const on=has(V.sel,h.id),[c]=streaks(h.id);
-    return `<button class="row ${on?'on':''} ${warnOf(h,on)?'warn':''}" data-t="${V.sel}|${h.id}"><span class="cb">✓</span><span>${ic(h)}</span><span class="nm">${esc(h.n)}</span><span class="st">${warnOf(h,on)?'⚠️ missed '+missRun(h.id)+'d · ':''}${c?'🔥 '+c+' · ':''}${wkCount(h.id,V.sel)}/${h.g||7} wk${wkCount(h.id,V.sel)>=(h.g||7)?' ✅':''}</span></button>`}).join('');
-  return `<div class="top"><div><h1>${esc(title)}</h1><small>${s.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})}</small></div></div>
+  const rows=S.habits.map((h,i)=>{const on=has(V.sel,h.id),[c]=streaks(h.id);
+    return `<button class="row ${on?'on':''} ${warnOf(h,on)?'warn':''}" style="--c:${col(i)}" data-t="${V.sel}|${h.id}"><span class="cb">✓</span><span>${ic(h)}</span><span class="nm">${esc(h.n)}</span><span class="st">${warnOf(h,on)?'⚠️ missed '+missRun(h.id)+'d · ':''}${c?'🔥 '+c+' · ':''}${wkCount(h.id,V.sel)}/${h.g||7} wk${wkCount(h.id,V.sel)>=(h.g||7)?' ✅':''}</span></button>`}).join('');
+  return `<div class="top"><div><small class="gr">${greet()}</small><h1>${esc(title)}</h1><small>${s.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})}</small></div></div>
   <div class="wrap"><div class="strip">${strip}</div>
   <div class="card hero"><div class="ring" style="--p:${p}%"><div>${done}/${N()}</div></div><div><h2>${title==='Today'?'Today’s progress':'Progress'}</h2><p>${msg}</p></div></div>
   ${bannerHtml()}<div class="card">${rows||'<p class="mut">No habits yet. Add one in the Habits tab.</p>'}</div></div>`;
@@ -188,36 +288,35 @@ function monthView(){
 function trendCard(){
   const n=N();if(!n)return '';
   const days=30,pts=[],e=pd(TK);
-  for(let i=days-1;i>=0;i--){const d=new Date(e);d.setDate(e.getDate()-i);const k=kd(d);pts.push({p:cnt(k)/n*100})}
+  for(let i=days-1;i>=0;i--){const d=new Date(e);d.setDate(e.getDate()-i);pts.push({p:cnt(kd(d))/n*100})}
   const avg=a=>a.length?a.reduce((s,x)=>s+x.p,0)/a.length:0;
   const ma=pts.map((_,i)=>avg(pts.slice(Math.max(0,i-6),i+1)));
   const last=avg(pts.slice(-7)),prev=avg(pts.slice(-14,-7)),diff=Math.round(last-prev);
-  const up=diff>=5,dn=diff<=-5;
-  const W=320,H=140,P=10;
-  const x=i=>P+i*(W-2*P)/(days-1),y=v=>H-P-v*(H-2*P)/100;
+  const up=diff>=5,dn=diff<=-5,tone=up?'up':dn?'dn':'fl',lab=up?'Improving':dn?'Declining':'Stable';
+  const W=320,H=120,P=6,x=i=>P+i*(W-2*P)/(days-1),y=v=>H-P-v*(H-P-16)/100;
   const line=arr=>arr.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join(' ');
   const area=line(ma)+` L${x(days-1).toFixed(1)} ${H-P} L${x(0).toFixed(1)} ${H-P}Z`;
-  const dots=pts.map((q,i)=>`<circle cx="${x(i).toFixed(1)}" cy="${y(q.p).toFixed(1)}" r="2.4" fill="var(--w1)"/>`).join('');
-  const grid=[0,50,100].map(v=>`<line x1="${P}" x2="${W-P}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${W-P}" y="${y(v)-3}" text-anchor="end" font-size="8" fill="var(--mut)">${v}%</text>`).join('');
-  const color=up?'#2e9e6a':dn?'#d9667f':'var(--mut)';
-  const title=up?'📈 Comeback':dn?'📉 Downfall':'➡️ Steady';
-  const note=up?`Last 7 days average ${Math.round(last)}%, up from ${Math.round(prev)}% the week before. Keep going.`:dn?`Last 7 days average ${Math.round(last)}%, down from ${Math.round(prev)}% the week before. Restart today with your 2 easiest habits.`:`Last 7 days average ${Math.round(last)}%, about the same as the week before (${Math.round(prev)}%).`;
-  return `<div class="card"><h3>Daily trend, last 30 days</h3><p class="big" style="color:${color};font-size:24px">${title} <span style="font-size:16px">${diff>0?'+':''}${diff}%</span></p><p class="mut" style="margin:4px 0 10px">${note}</p><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Daily completion trend for the last 30 days">${grid}<path d="${area}" fill="var(--w0)" opacity=".25"/>${dots}<path d="${line(ma)}" fill="none" stroke="${up?'#2e9e6a':dn?'#d9667f':'var(--w0)'}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="pl" style="margin:4px 0 0"><span class="mut">30 days ago</span><span class="mut">Today</span></div><p class="mut" style="margin:6px 0 0">Dots are each day. The line is the 7-day average.</p></div>`;
+  const grid=[0,50,100].map(v=>`<line x1="${P}" x2="${W-P}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${P}" y="${y(v)-3}" font-size="9" fill="var(--mut)">${v}%</text>`).join('');
+  const note=up?`7-day average ${Math.round(last)}%, up from ${Math.round(prev)}% the previous week.`:dn?`7-day average ${Math.round(last)}%, down from ${Math.round(prev)}% the previous week. Focus on your two easiest habits to recover.`:`7-day average ${Math.round(last)}%, in line with the previous week (${Math.round(prev)}%).`;
+  return `<div class="card"><div class="sh"><h3>Trend, last 30 days</h3><span class="pill ${tone}">${lab} ${diff>0?'+':''}${diff}%</span></div><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Daily completion trend for the last 30 days">${grid}<path d="${area}" fill="var(--ac)" opacity=".10"/><path d="${line(ma)}" fill="none" stroke="var(--ac)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${x(days-1).toFixed(1)}" cy="${y(ma[days-1]).toFixed(1)}" r="3.5" fill="var(--ac)"/></svg><div class="axis"><span>30 days ago</span><span>Today</span></div><p class="note">${note}</p></div>`;
 }
 function statsView(){
   const D=dim(V.y,V.m),off=(new Date(V.y,V.m,1).getDay()+6)%7,L=live(V.y,V.m);
-  let tot=0,W=[0,0,0,0,0,0],WT=[0,0,0,0,0,0];
-  for(let d=1;d<=D;d++){const k=K(V.y,V.m,d),w=weekOf(d,off),c=cnt(k);tot+=c;W[w]+=c;if(d<=L)WT[w]+=N()}
+  let tot=0,perfect=0,W=[0,0,0,0,0,0],WT=[0,0,0,0,0,0];
+  for(let d=1;d<=D;d++){const k=K(V.y,V.m,d),w=weekOf(d,off),c=cnt(k);tot+=c;W[w]+=c;if(d<=L)WT[w]+=N();if(N()&&c===N())perfect++}
   const goal=N()*L,pc=goal?Math.round(tot/goal*100):0;
-  const wk=[0,1,2,3,4,5].filter(i=>WT[i]>0||W[i]>0).map(i=>{const p=WT[i]?Math.round(W[i]/WT[i]*100):0;
-    return `<div class="rk"><div class="pl"><span>Week ${i+1}</span><span>${W[i]}/${WT[i]} (${p}%)</span></div><div class="pb"><u style="width:${p}%;background:${col(i)}"></u></div></div>`}).join('');
   const hs=S.habits.map(h=>{let c=0;for(let d=1;d<=D;d++)if(has(K(V.y,V.m,d),h.id))c++;const[cu,be]=streaks(h.id);return{h,c,p:L?Math.round(c/L*100):0,cu,be}}).sort((a,b)=>b.c-a.c);
-  const rk=hs.map((x,i)=>`<div class="rk"><div class="pl"><span>${ic(x.h,1)} ${esc(x.h.n)}</span><span>${x.p}%</span></div><div class="pb"><u style="width:${x.p}%;background:${col(i)}"></u></div><div class="mut">${x.c}/${L} days · streak ${x.cu} · best ${x.be}</div></div>`).join('');
-  return monthHead()+`<div class="wrap"><div class="card"><p class="big">${pc}%</p><div class="mut">${tot} of ${goal} habits done this month</div></div>
-  ${trendCard()}<div class="card"><h3>Weekly progress</h3>${wk||'<p class="mut">Nothing to show yet.</p>'}</div>
-  <div class="card"><h3>Most consistent habits</h3>${rk||'<p class="mut">Add a habit first.</p>'}</div></div>`;
+  const top=hs.reduce((m,x)=>x.cu>m.cu?x:m,{cu:0});
+  const tone=p=>p>=70?'#3a9ba3':p>=40?'#c99a4b':'#c26a7a';
+  const wk=[0,1,2,3,4,5].filter(i=>WT[i]>0||W[i]>0).map(i=>{const p=WT[i]?Math.round(W[i]/WT[i]*100):0;
+    return `<div class="wr"><span>Week ${i+1}</span><u><i style="width:${p}%"></i></u><b>${p}%</b><em>${W[i]}/${WT[i]}</em></div>`}).join('');
+  const rows=hs.map((x,i)=>`<div class="tr"><span class="rk">${i+1}</span><span class="nm2">${esc(x.h.n)}</span><span class="rt"><b>${x.p}%</b><u><i style="width:${x.p}%;background:${tone(x.p)}"></i></u></span><span class="sk">${x.cu} / ${x.be}</span></div>`).join('');
+  return monthHead()+`<div class="wrap stats">
+  <div class="card kpi"><div><span class="kl">Completion</span><b>${pc}%</b><span class="ks">${tot} of ${goal}</span></div><div><span class="kl">Perfect days</span><b>${perfect}</b><span class="ks">of ${L} days</span></div><div><span class="kl">Active streak</span><b>${top.cu}<small> d</small></b><span class="ks">${top.h?esc(top.h.n):'None yet'}</span></div></div>
+  ${trendCard()}
+  <div class="card"><div class="sh"><h3>Weekly progress</h3></div>${wk||'<p class="note">Nothing to show yet.</p>'}</div>
+  <div class="card"><div class="sh"><h3>Habit performance</h3></div><p class="note" style="margin:0 0 12px">Rate is days done this month. Streak is current / best, in days.</p>${hs.length?`<div class="th"><span>#</span><span>Habit</span><span>Rate</span><span>Streak</span></div>${rows}`:'<p class="note">Add a habit first.</p>'}</div></div>`;
 }
-
 function habitsView(){
   const rows=S.habits.map(h=>`<div class="row"><button class="ibtn" data-pick="${h.id}" aria-label="Add or change photo">${ic(h)}</button><span class="nm">${esc(h.n)}${h.p?'<br><button class="del" data-rp="'+h.id+'">Remove photo</button>':''}</span><span class="stp"><button data-g="${h.id}|-1" aria-label="Fewer days per week">−</button><b>${h.g||7}/wk</b><button data-g="${h.id}|1" aria-label="More days per week">+</button></span><button class="del" data-del="${h.id}">${V.del===h.id?'Sure?':'Delete'}</button></div>`).join('');
   return `<div class="top"><div><h1>My habits</h1><small>${N()} habits</small></div></div><div class="wrap">
@@ -231,7 +330,8 @@ function habitsView(){
 function render(){
   const gw=$('#gw'),sl=gw?gw.scrollLeft:0,sy=window.scrollY;
   $('#app').innerHTML=({today:todayView,month:monthView,stats:statsView,habits:habitsView})[V.tab]();
-  $('#tabs').innerHTML=[['today','Today'],['month','Month'],['stats','Stats'],['habits','Habits']].map(t=>`<button class="${V.tab===t[0]?'on':''}" data-tab="${t[0]}">${t[1]}</button>`).join('');
+  const TI={today:'<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/>',month:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',stats:'<path d="M5 20v-8M12 20V5M19 20v-12"/>',habits:'<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>'};
+  $('#tabs').innerHTML=[['today','Today'],['month','Month'],['stats','Stats'],['habits','Habits']].map(t=>`<button class="${V.tab===t[0]?'on':''}" data-tab="${t[0]}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${TI[t[0]]}</svg><span>${t[1]}</span></button>`).join('');
   const g=$('#gw');if(g)g.scrollLeft=sl;
   if(V.ovDone===undefined){V.ovDone=true;V.ov=hardList().length>0}
   $('#ov').innerHTML=V.ov?`<div class="ov"><div class="card"><h3>⚠️ 2-day rule</h3><p>You already missed these 2 days or more. Do them first today, so it never becomes 3.</p><p>${hardList().map(h=>esc(h.e)+' <b>'+esc(h.n)+'</b>').join('<br>')}</p><button class="btn" data-ov="1">I will do them today</button></div></div>`:'';window.scrollTo(0,sy);
