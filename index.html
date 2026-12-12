@@ -192,6 +192,10 @@ details.card[open] summary{margin-bottom:6px}
 .ov{z-index:40}
 .cf{z-index:50}
 body{padding-bottom:124px}
+.stats .rk{margin:0;line-height:1}
+:root{padding-top:max(env(safe-area-inset-top,0px),var(--nt,0px))}
+body{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--nb,0px)))}
+.tabs{left:0;right:0;bottom:0;border-width:1px 0 0;border-radius:22px 22px 0 0;padding:8px 10px calc(8px + max(env(safe-area-inset-bottom,0px),var(--nb,0px)));background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 -6px 24px var(--sh)}
 </style>
 </head>
 <body>
@@ -310,7 +314,7 @@ function statsView(){
   const tone=p=>p>=70?'#3a9ba3':p>=40?'#c99a4b':'#c26a7a';
   const wk=[0,1,2,3,4,5].filter(i=>WT[i]>0||W[i]>0).map(i=>{const p=WT[i]?Math.round(W[i]/WT[i]*100):0;
     return `<div class="wr"><span>Week ${i+1}</span><u><i style="width:${p}%"></i></u><b>${p}%</b><em>${W[i]}/${WT[i]}</em></div>`}).join('');
-  const rows=hs.map((x,i)=>`<div class="tr"><span class="rk">${i+1}</span><span class="nm2">${esc(x.h.n)}</span><span class="rt"><b>${x.p}%</b><u><i style="width:${x.p}%;background:${tone(x.p)}"></i></u></span><span class="sk">${x.cu} / ${x.be}</span></div>`).join('');
+  const rows=hs.map((x,i)=>`<div class="tr"><span class="rk">${i+1}</span><span class="nm2">${esc(x.h.n)}</span><span class="rt"><u><i style="width:${x.p}%;background:${tone(x.p)}"></i></u><b>${x.p}%</b></span><span class="sk">${x.cu} / ${x.be}</span></div>`).join('');
   return monthHead()+`<div class="wrap stats">
   <div class="card kpi"><div><span class="kl">Completion</span><b>${pc}%</b><span class="ks">${tot} of ${goal}</span></div><div><span class="kl">Perfect days</span><b>${perfect}</b><span class="ks">of ${L} days</span></div><div><span class="kl">Active streak</span><b>${top.cu}<small> d</small></b><span class="ks">${top.h?esc(top.h.n):'None yet'}</span></div></div>
   ${trendCard()}
@@ -399,6 +403,9 @@ function nativeSchedule(){clearTimeout(_ns);_ns=setTimeout(async()=>{try{
     list.push({id:i+1,title:'Habit check-in',body:i===0?(N()-cnt(kd(now)))+' habits left today. You can do it!':'Time to check in your habits.',schedule:{at:d,allowWhileIdle:true}})}
   if(list.length)await ln.schedule({notifications:list})}catch(e){}},400)}
 syncRem();
+function fixInsets(){if(!NAT())return;const g=screen.height-window.innerHeight,r=document.documentElement.style;
+  r.setProperty('--nb',g<30?'44px':'0px');r.setProperty('--nt',g<30?'26px':'0px')}
+fixInsets();window.addEventListener('resize',fixInsets);
 applyTheme();
 render();
 </script>
