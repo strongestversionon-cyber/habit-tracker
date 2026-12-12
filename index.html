@@ -262,24 +262,42 @@ $('#pf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;co
     h.p=c.toDataURL('image/jpeg',0.8);URL.revokeObjectURL(u);save();render()};
   im.onerror=()=>URL.revokeObjectURL(u);im.src=u});
 document.addEventListener('change',e=>{if(e.target.id==='rt'){const r=S.rem||{on:false,time:'20:00'};r.time=e.target.value||'20:00';r.last=undefined;S.rem=r;save()}});
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+const NAT=()=>!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());
+if('serviceWorker' in navigator&&!NAT()){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 const stateUrl=()=>new URL('state.json',location.href).href;
-function syncRem(){const r=S.rem||{on:false,time:'20:00'},tk=kd(new Date());const done=N()&&cnt(tk)===N()?tk:'';
+function syncRem(){if(NAT()){nativeSchedule();return}const r=S.rem||{on:false,time:'20:00'},tk=kd(new Date());const done=N()&&cnt(tk)===N()?tk:'';
   if(!window.caches)return;
   caches.open('hb-state').then(async c=>{let o={};try{const m=await c.match(stateUrl());if(m)o=await m.json()}catch(e){}
     await c.put(stateUrl(),new Response(JSON.stringify({on:!!r.on,time:r.time,doneDate:done,last:o.last||r.last})))}).catch(()=>{})}
-async function enableRem(){
+async function enableRem(){if(NAT())return enableNative();
   if(!('Notification' in window)){V.msg='Notifications are not supported on this browser.';return false}
   let p=Notification.permission;if(p!=='granted')p=await Notification.requestPermission();
   if(p!=='granted'){V.msg='Notification permission was denied. Allow it in your browser settings.';return false}
   try{const reg=await navigator.serviceWorker.ready;if('periodicSync' in reg)await reg.periodicSync.register('daily-reminder',{minInterval:3600000})}catch(e){}
   return true}
-function notify(t,b){try{navigator.serviceWorker.ready.then(reg=>reg.showNotification(t,{body:b,icon:'icon-192.png',badge:'icon-192.png',tag:'daily'}))}catch(e){}}
-function tickRem(){const r=S.rem;if(!r||!r.on||!('Notification' in window)||Notification.permission!=='granted')return;
+function notify(t,b){if(NAT())return nativeTest(t,b);try{navigator.serviceWorker.ready.then(reg=>reg.showNotification(t,{body:b,icon:'icon-192.png',badge:'icon-192.png',tag:'daily'}))}catch(e){}}
+function tickRem(){if(NAT())return;const r=S.rem;if(!r||!r.on||!('Notification' in window)||Notification.permission!=='granted')return;
   const n=new Date(),tk=kd(n),hm=pad(n.getHours())+':'+pad(n.getMinutes());
   if(hm>=r.time&&r.last!==tk&&!(N()&&cnt(tk)===N())){r.last=tk;S.rem=r;save();notify('Habit check-in',(N()-cnt(tk))+' habits left today. You can do it!')}}
 setInterval(tickRem,30000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)tickRem()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tickRem();syncRem()}});
+const LN=()=>Capacitor.Plugins.LocalNotifications;
+async function enableNative(){const ln=LN();
+  try{const p=await ln.requestPermissions();if(p.display!=='granted'){V.msg='Notification permission was denied. Allow it in phone settings.';return false}
+    if(ln.checkExactNotificationSetting){const x=await ln.checkExactNotificationSetting();if(x.exact_alarm!=='granted'&&ln.changeExactNotificationSetting)await ln.changeExactNotificationSetting()}}catch(e){}
+  return true}
+async function nativeTest(t,b){try{await LN().schedule({notifications:[{id:99,title:t,body:b,schedule:{at:new Date(Date.now()+2000)}}]})}catch(e){}}
+let _ns;
+function nativeSchedule(){clearTimeout(_ns);_ns=setTimeout(async()=>{try{
+  const ln=LN(),r=S.rem,pend=await ln.getPending(),old=(pend.notifications||[]).filter(n=>n.id>=1&&n.id<=14).map(n=>({id:n.id}));
+  if(old.length)await ln.cancel({notifications:old});
+  if(!r||!r.on)return;
+  const [hh,mm]=r.time.split(':').map(Number),now=new Date(),list=[];
+  for(let i=0;i<14;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i,hh,mm,0);
+    if(d<=now)continue;
+    if(i===0&&N()&&cnt(kd(now))===N())continue;
+    list.push({id:i+1,title:'Habit check-in',body:i===0?(N()-cnt(kd(now)))+' habits left today. You can do it!':'Time to check in your habits.',schedule:{at:d,allowWhileIdle:true}})}
+  if(list.length)await ln.schedule({notifications:list})}catch(e){}},400)}
 syncRem();
 applyTheme();
 render();
